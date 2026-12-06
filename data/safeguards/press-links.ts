@@ -8,6 +8,16 @@ type PressLink = {
 };
 
 export const safeguardPressLinks: PressLink[] = [
+  {questionId: 'X-02', nttId: '12670', relevance: '실질 관련', location: '2쪽 항공사 기업결합 점검 결과', reason: '이전 계획에 불필요한 정보의 파기를 포함했고, 위원회는 목적을 달성하면 지체 없이 파기하도록 권고했다.'},
+  {questionId: 'X-02', nttId: '12674', relevance: '실질 관련', location: '붙임 5쪽 ⑰·⑱', reason: '시험 환경에 방치된 개인정보와 보유기간이 지났거나 목적을 달성한 임시파일·로그·백업의 파기를 권고했다.'},
+  {"questionId": "M-26", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ①·⑬", "reason": "외부 노출 시스템의 웹 취약점을 점검하고 취약한 상용 소프트웨어에 보안패치를 적용하도록 권고했다."},
+  {"questionId": "M-15", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ⑪", "reason": "수탁사가 위탁사에 사고를 즉시 알릴 수 있도록 통지 절차를 마련하도록 권고했다."},
+  {"questionId": "R-02", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ⑪", "reason": "수탁사가 위탁사에 사고를 즉시 알릴 수 있도록 통지 절차를 마련하도록 권고했다."},
+  {"questionId": "N-01", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ③·④", "reason": "DB 및 관리자 페이지의 외부 접속을 제한하고 노출 여부를 점검하도록 권고했다."},
+  {"questionId": "R-12", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ③·④", "reason": "DB 및 관리자 페이지의 외부 접속을 제한하고 노출 여부를 점검하도록 권고했다."},
+  {"questionId": "V-04", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ⑬", "reason": "상용 소프트웨어 현황을 파악하고 Java·PHP 관련 치명적 취약점의 패치를 우선 적용하도록 권고했다."},
+  {"questionId": "R-26", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ⑬", "reason": "상용 소프트웨어 현황을 파악하고 Java·PHP 관련 치명적 취약점의 패치를 우선 적용하도록 권고했다."},
+  {"questionId": "N-05", "nttId": "12674", "relevance": "실질 관련", "location": "붙임 5쪽 ⑳", "reason": "문서를 게시하거나 정보를 공개하기 전 개인정보를 검출하고 마스킹하도록 권고했다."},
   {"questionId": "B-01", "nttId": "12586", "relevance": "실질 관련", "location": "기업·기관 ①", "reason": "시스템별 개인정보의 유형·규모와 외부 연결 현황을 파악하도록 권고했다."},
   {"questionId": "M-15", "nttId": "12586", "relevance": "직접 관련", "location": "기업·기관 ④", "reason": "유출사고에 대비해 대응 절차와 담당체계를 정하고 점검하도록 안내했다."},
   {"questionId": "R-02", "nttId": "12586", "relevance": "직접 관련", "location": "기업·기관 ④", "reason": "유출사고에 대비해 대응 절차와 담당체계를 정하고 점검하도록 안내했다."},

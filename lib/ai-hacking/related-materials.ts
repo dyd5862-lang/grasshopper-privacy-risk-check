@@ -31,6 +31,7 @@ function reviewedDecision(key: keyof typeof reviewedDecisions): Material {
 }
 
 export const relatedMaterials = {
+  emergency: press("12674"),
   guide: press("12609"),
   skt: press("11453"),
   kakao: press("10180"),
@@ -56,6 +57,24 @@ export type MaterialLink = {
 };
 
 export const materialLinks: MaterialLink[] = [
+  { source: "emergency", questionIds: ["A-01"], relevance: "실질 관련", location: "붙임 5쪽 ⑬·⑯",
+    reason: "업무지원 시스템과 상용 소프트웨어를 자산 목록에 포함하도록 권고했다." },
+  { source: "emergency", questionIds: ["A-04"], relevance: "실질 관련", location: "붙임 5쪽 ⑩",
+    reason: "위탁 운영 시스템의 접근통제 등 안전조치를 점검하도록 권고했다." },
+  { source: "emergency", questionIds: ["B-01"], relevance: "실질 관련", location: "붙임 5쪽 ⑭·⑮",
+    reason: "운영이 끝난 서비스와 미사용 페이지를 정리하도록 권고했다." },
+  { source: "emergency", questionIds: ["B-02", "B-03"], relevance: "실질 관련", location: "붙임 5쪽 ⑦·⑧",
+    reason: "퇴사자·미사용·테스트 계정을 점검하고 불필요한 권한을 회수하도록 권고했다." },
+  { source: "emergency", questionIds: ["C-03", "C-04"], relevance: "실질 관련", location: "붙임 5쪽 ⑬",
+    reason: "상용 소프트웨어 현황을 파악하고 Java·PHP 관련 치명적 취약점의 패치를 우선 적용하도록 권고했다." },
+  { source: "emergency", questionIds: ["D-02"], relevance: "실질 관련", location: "붙임 5쪽 ⑭",
+    reason: "구버전 API를 삭제하거나 차단하도록 권고했다." },
+  { source: "emergency", questionIds: ["D-04"], relevance: "실질 관련", location: "붙임 5쪽 ②",
+    reason: "API 인증 절차를 확인하고 인증 없는 개인정보 호출을 차단하도록 권고했다." },
+  { source: "emergency", questionIds: ["E-03", "E-04"], relevance: "실질 관련", location: "붙임 5쪽 ③·④",
+    reason: "DB 및 관리자 페이지의 외부 접속을 제한하고 노출 여부를 점검하도록 권고했다." },
+  { source: "emergency", questionIds: ["G-04"], relevance: "실질 관련", location: "붙임 5쪽 ⑪",
+    reason: "수탁사가 위탁사에 사고를 즉시 알릴 수 있도록 통지 절차를 마련하도록 권고했다." },
   { source: "guide", questionIds: ["C-03", "C-04", "C-05"], relevance: "실질 관련", location: "FAQ 정비 중 업데이트 지연 시 안전조치",
     reason: "안내서에 시스템 업데이트가 지연될 때 고려할 보호조치가 보완됐습니다. 제품별 패치 적용이 늦어질 때 해당 안내를 함께 확인할 수 있습니다." },
   { source: "guide", questionIds: ["D-01"], relevance: "실질 관련", location: "FAQ 정비 중 시스템 간 정보 연계",
