@@ -12,6 +12,9 @@ export type PublicDecision = {
 export const publicDecisionCollectedAt = formatVerifiedDate(PUBLIC_DECISION_COLLECTED_AT);
 
 export const publicDecisionsByCase: Record<string, PublicDecision[]> = {
+  "public-222-453": [{ decisionNo: "제2026-222-453호", organization: "(재)경기도평생교육진흥원", url: "https://pipc.go.kr/np/cmm/fms/FileDown.do?atchFileId=CYLFILE_000000021515&fileSn=1&fileExtsn=pdf&cnvCnt=2", agendaUrl: "https://www.pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0916", linkType: "pdf" }],
+  "public-222-455": [{ decisionNo: "제2026-222-455호", organization: "동신대학교", url: "https://pipc.go.kr/np/cmm/fms/FileDown.do?atchFileId=CYLFILE_000000021515&fileSn=2&fileExtsn=pdf&cnvCnt=2", agendaUrl: "https://www.pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0916", linkType: "pdf" }],
+  "anchor-222-459": [{ decisionNo: "제2026-222-459호", organization: "㈜앵커노드", url: "https://www.pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0896", agendaUrl: "https://www.pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0896", linkType: "agenda" }],
   "jenertec-2026-217-390": [{ decisionNo: "제2026-217-390호", organization: "㈜제이에너텍", url: decisionSource20260710, agendaUrl: decisionSource20260710, linkType: "agenda" }],
   "sbridge-2026-217-391": [{ decisionNo: "제2026-217-391호", organization: "㈜에스브릿지", url: decisionSource20260710, agendaUrl: decisionSource20260710, linkType: "agenda" }],
   "historic-2020-01": [
