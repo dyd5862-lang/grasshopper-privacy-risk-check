@@ -38,10 +38,15 @@ async function fillState(page: Page, path: string) {
   }
 }
 for (const item of cases) {
-  test(item.path + " · private by default, explicit storage, cross-tab reset and stale edits", async ({page,context}) => {
+  test(item.path + " · private by default, explicit storage, cross-tab reset and stale edits", async ({page,context,baseURL}) => {
     const v2 = item.key+"-v2", v1 = item.key+"-v1";
-    const traffic: string[] = [];
-    context.on("request", r => {traffic.push(decodeURI(r.url()) + (r.postData() || ""));});
+    const siteOrigin = new URL(baseURL!).origin;
+    let sentMarker = false, externalRequest = false;
+    context.on("request", request => {
+      const url = new URL(request.url());
+      sentMarker ||= decodeURI(request.url()).includes(marker) || (request.postData() ?? "").includes(marker);
+      externalRequest ||= ["http:", "https:"].includes(url.protocol) && url.origin !== siteOrigin;
+    });
     await visit(page,item.path); await fillState(page,item.path);
     expect(await key(page,v1)).toBeNull(); expect(await key(page,v2)).toBeNull();
     await manage(page); await button(page,"이 브라우저에 저장 시작").click();
@@ -59,8 +64,8 @@ for (const item of cases) {
     await b.reload(); await page.reload();
     const c = await context.newPage(); await visit(c,item.path);
     expect(await key(c,v1)).toBeNull(); expect(await key(c,v2)).not.toContain(marker);
-    expect(traffic.every(x => !x.includes(marker))).toBe(true);
-    expect(traffic.filter(x=>/^https?:/.test(x)).every(x=>x.startsWith("http://127.0.0.1:3217/"))).toBe(true);
+    expect(sentMarker).toBe(false);
+    expect(externalRequest).toBe(false);
   });
   test(item.path + " · legacy choice, consent expiry, sharing, print and local restore", async ({page},info) => {
     await visit(page,item.path); await fillState(page,item.path); await manage(page);

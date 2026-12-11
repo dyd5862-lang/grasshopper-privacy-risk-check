@@ -74,11 +74,11 @@ export function PrivacyPanel({ controls }: { controls?: Controls }) {
       <p>공용 PC에서는 저장 기능을 끄고 가상의 명칭을 사용하세요. 실제 개인정보, 비밀번호, 인증키, 내부 주소와 비공개 증적자료를 입력하지 마세요. 도구의 ‘점검 초기화’는 해당 화면 입력과 저장본을 함께 지웁니다.</p>
       <button type="button" onClick={clearAll}>모든 도구의 저장정보 삭제</button>
       <p>공유용 파일에는 문항별 결과와 요약이 포함됩니다. 백업에는 입력 원문이 포함됩니다. 다운로드한 JSON·PDF, 종이 출력물과 메일은 이용자가 별도로 관리·폐기해야 합니다.</p>
-      <p>법령·안내서·보도자료·의결서 링크는 외부 서비스로 이동합니다. 공식자료 검색을 직접 열면 해당 검색어가 전달됩니다. 사이트를 열면 Vercel이 페이지·이미지 요청을 처리합니다. 점검 응답은 요청에 포함하지 않습니다. 이 프로젝트의 Web Analytics는 꺼져 있고 별도로 설정된 외부 로그 전송 경로는 없습니다. 개별 접속기록에 보관되는 항목과 보존기간은 확인 중입니다.</p>
-      <p>오류제보는 화면의 <a href="mailto:lyh87@korea.kr">이메일 문의</a>를 이용하세요. 메일을 보내면 발신 주소, 제목, 본문과 직접 첨부한 파일이 수신자에게 전달됩니다. 점검 백업·원본 증적 대신 가상의 예시를 보내주세요.</p>
+      <p>법령·안내서·보도자료·의결서 링크는 외부 서비스로 이동합니다. 공식자료 검색을 직접 열면 해당 검색어가 전달됩니다. 사이트를 열면 Vercel이 페이지·이미지 요청을 처리합니다. 점검 응답은 요청에 포함하지 않습니다. 이 프로젝트의 Web Analytics는 꺼져 있고, 외부 로그 전송 경로도 설정되어 있지 않습니다. 운영자가 Vercel에서 오류 확인을 위해 조회할 수 있는 런타임 로그는 최근 1시간입니다. 호스팅 사업자 내부의 전체 접속기록 항목과 보존기간은 확인 중입니다.</p>
+      <p>오류제보는 화면의 <a href="mailto:lyh87@korea.kr">이메일 문의</a>를 이용하세요. 수신자는 오류 확인과 회신을 위해 발신 주소, 제목, 본문과 직접 첨부한 파일을 받습니다. 제보 메일의 보관 및 삭제는 같은 주소로 문의할 수 있습니다. 점검 백업·원본 증적 대신 가상의 예시를 보내주세요.</p>
       <p>개인이 제작한 비공식 참고 도구입니다. 결과는 개별 사안의 법적 적합성 또는 개인정보보호위원회의 공식 판단을 대체할 수 없습니다.</p>
       <button type="button" lang="en" aria-expanded={english} onClick={() => setEnglish(!english)}>English privacy notice</button>
-      {english && <p lang="en">Assessments run in your browser. Saving is off by default. An explicit choice keeps a local copy for 1, 7 or 30 days. Expired copies are removed when the site can run again. Use aliases, avoid shared devices and manage downloaded files separately. Official references open external services. Hosting processes page requests. Email feedback sends your address and message to the recipient.</p>}
+      {english && <p lang="en">Assessments run in your browser. Saving is off by default. An explicit choice keeps a local copy for 1, 7 or 30 days. Expired copies are removed when the site can run again. Use aliases, avoid shared devices and manage downloaded files separately. Official references open external services. Vercel processes page requests. Web Analytics is off and no external log drain is configured. The operator can view the last hour of runtime logs. Email feedback sends your address, subject, message and any attachments to the recipient for troubleshooting and replies.</p>}
     </details>
     <p role="status" aria-live="polite">{message || controls?.view.message}</p>
   </section>;
