@@ -1,3 +1,4 @@
+import { readJson } from "../privacy/validation";
 import { localDateKey } from "../privacy-risk/dates";
 import { areas, labels, orgOptions, scopeOptions, steps, techKeys } from "./model";
 import type { Assessment } from "./model";
@@ -32,7 +33,7 @@ function validDate(value: unknown): value is string {
 }
 
 export function parseAssessment(raw: string): Assessment {
-  const parsed: unknown = JSON.parse(raw);
+  const parsed: unknown = readJson(raw, 1024 * 1024);
   if (!isRecord(parsed) || parsed.tool !== "grasshopper-ai-hacking" || parsed.version !== 1) {
     throw new Error("AI 해킹 관련 점검 도구의 버전 1 저장 파일을 선택하세요.");
   }

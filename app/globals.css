@@ -909,3 +909,22 @@ html[data-theme="dark"] .case-badges > .decision-badge { background: #453a20; co
  .home-help-icon { display:none; }
  .home-start { padding:16px; }
 }
+
+.privacy-panel { max-width: 1120px; margin: 1rem auto; padding: .8rem 1rem; border: 1px solid var(--line,#cddad2); border-radius: 12px; background: var(--panel,Canvas); color: var(--ink,CanvasText); font-size: .95rem; }
+.privacy-panel summary { cursor: pointer; font-weight: 700; }
+.privacy-panel p, .privacy-dialog p { margin: .6rem 0; line-height: 1.55; }
+.privacy-panel p:empty { display: none; }
+.privacy-panel fieldset { padding: .8rem; margin: .7rem 0; min-width: 0; }
+.privacy-panel button, .privacy-actions button, .privacy-dialog button, .privacy-panel select { padding: .45rem .7rem; margin: .2rem; border: 1px solid #809c8d; background: Canvas; color: CanvasText; border-radius: 7px; cursor: pointer; font: inherit; }
+.privacy-actions { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.privacy-dialog { margin: auto; max-width: min(33rem,94vw); padding: 1.3rem; border: 1px solid #769486; border-radius: 12px; color: CanvasText; background: Canvas; }
+.privacy-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.privacy-dialog label { display: block; margin: .65rem 0; }
+#private-print-report { display: none; }
+@media print {
+  body:has(#private-print-report):not([data-detailed-print]) > :not(#private-print-report) { display: none !important; }
+  body:not([data-detailed-print]) > #private-print-report { display: block !important; color: black; background: white; font: 10pt/1.4 sans-serif; }
+  #private-print-report table { width: 100%; border-collapse: collapse; }
+  #private-print-report th, #private-print-report td { border: 1px solid #aaa; padding: 4pt; text-align: left; }
+  #private-print-report tr { break-inside: avoid; }
+}

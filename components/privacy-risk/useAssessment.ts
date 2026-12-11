@@ -1,16 +1,17 @@
 "use client";
 import { encryptionConclusion } from '../../lib/privacy-risk/evaluation';
 
-import { useEffect,useMemo,useState } from "react";
+import { useEffect,useMemo,useState, type SetStateAction } from "react";
 import type { CaseRecord } from "../../app/cases-data";
 import { caseRecords } from "../../app/cases-data";
 import { checks } from "../../lib/privacy-risk/checks";
-import { defaultReaderPreferences,initialProfile } from "../../lib/privacy-risk/constants";
-import { localDateKey } from "../../lib/privacy-risk/dates";
+import { defaultReaderPreferences,answerLabel } from "../../lib/privacy-risk/constants";
+import { usePrivateAssessment } from "../privacy/usePrivateAssessment";
+import { newRisk, parseRisk } from "../../lib/privacy-risk/restore";
 import { evaluateAssessment } from "../../lib/privacy-risk/evaluation";
 import type { Answer,CasePeriod,CaseYear,Evidence,Filter,Profile,ReaderPreferences,Screen } from "../../lib/privacy-risk/types";
 
-import { clearAssessment,loadAssessment,loadReaderPreferences,saveAssessment,saveReaderPreferences } from "../../lib/privacy-risk/storage";
+import { loadReaderPreferences,saveReaderPreferences } from "../../lib/privacy-risk/storage";
 
 import { createResultData } from "../../lib/privacy-risk/report";
 
@@ -18,14 +19,16 @@ import { filterCases } from "../../lib/privacy-risk/case-search";
 
 export function useAssessment() {
 
-  const [screen, setScreen] = useState<Screen>("intro");
-  const [profile, setProfile] = useState<Profile>(initialProfile);
-  const [answers, setAnswers] = useState<Record<number, Answer>>({});
-  const [evidence, setEvidence] = useState<Record<number, Evidence[]>>({});
+  const privacy = usePrivateAssessment("risk", newRisk, parseRisk);
+  const { screen, profile, answers, evidence, originalSourceVersion = "2026.11" } = privacy.state;
+  const { update } = privacy;
+  const setScreen = (screen: Screen) => update(s => ({ ...s, screen }));
+  const setProfile = (input: SetStateAction<Profile>) => update(s => ({ ...s, profile: typeof input === "function" ? input(s.profile) : input }));
+  const setAnswers = (input: SetStateAction<Record<number, Answer>>) => update(s => ({ ...s, answers: typeof input === "function" ? input(s.answers) : input }));
+  const setEvidence = (input: SetStateAction<Record<number, Evidence[]>>) => update(s => ({ ...s, evidence: typeof input === "function" ? input(s.evidence) : input }));
   const [expanded, setExpanded] = useState<number | null>(null);
   const [evidenceFor, setEvidenceFor] = useState<number | null>(null);
   const [detailFor, setDetailFor] = useState<number | null>(null);
-  const [originalSourceVersion,setOriginalSourceVersion] = useState("2026.11");
   const [guideFor, setGuideFor] = useState<number | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
@@ -39,34 +42,13 @@ export function useAssessment() {
   const [caseQuery, setCaseQuery] = useState("");
   const [showItemIndex, setShowItemIndex] = useState(false);
   const [showReferences, setShowReferences] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
   const [readerPreferences, setReaderPreferences] = useState<ReaderPreferences>(defaultReaderPreferences);
   const [readerReady, setReaderReady] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => {
-      const saved = loadAssessment(localStorage);
-      if (saved) {
-        setOriginalSourceVersion(saved.originalSourceVersion??saved.sourceVersion??"2025.11");
-        setProfile(saved.profile);
-        setAnswers(saved.answers);
-        setEvidence(saved.evidence);
-        setScreen(saved.screen);
-      }
-      setHydrated(true);
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    saveAssessment(localStorage, { profile, answers, evidence, screen, originalSourceVersion });
-  }, [profile, answers, evidence, screen, hydrated, originalSourceVersion]);
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      setReaderPreferences(loadReaderPreferences(localStorage));
+      try { setReaderPreferences(loadReaderPreferences(localStorage)); } catch { /* Use in-memory preferences. */ }
       setReaderReady(true);
     });
 
@@ -79,7 +61,7 @@ export function useAssessment() {
     document.documentElement.dataset.theme = readerPreferences.theme;
     document.documentElement.style.setProperty("--reader-text-delta", `${readerPreferences.fontSize - 17}px`);
     document.documentElement.style.setProperty("--reader-line-height", String(readerPreferences.lineHeight));
-    if (readerReady) saveReaderPreferences(localStorage, readerPreferences);
+    if (readerReady) { try { saveReaderPreferences(localStorage, readerPreferences); } catch { /* Use in-memory preferences. */ } }
   }, [readerPreferences, readerReady]);
 
   useEffect(() => {
@@ -210,12 +192,7 @@ export function useAssessment() {
 
   const resetAll = () => {
     if (!window.confirm("입력한 기본정보, 답변과 증적 기록을 모두 지울까요?")) return;
-    clearAssessment(localStorage);
-    setOriginalSourceVersion("2026.11");
-    setProfile(initialProfile);
-    setAnswers({});
-    setEvidence({});
-    setScreen("intro");
+    void privacy.remove(true);
     setExpanded(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -240,21 +217,17 @@ export function useAssessment() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const exportData = () => {
-    const data = createResultData(profile, answers, evidence, applicableChecks, new Date(), originalSourceVersion);
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `메뚜기-개인정보-위험도-자가점검-${localDateKey()}.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
+  const shared = {
+    title: "개인정보 위험도 분석 결과",
+    summary: [`완료 ${completed} / ${applicableChecks.length} · 이행 ${counts.yes} · 미이행 ${counts.no} · 증적 미기록 ${counts.evidenceMissing}`, evaluation.message, encryptionConclusion(profile, answers)],
+    results: checks.map(q => ({ id: String(q.id), question: q.question, answer: answers[q.id] ? answerLabel[answers[q.id]] : "미답변" })),
   };
-
+  const backup = () => ({ ...createResultData(profile, answers, evidence, checks, new Date(), originalSourceVersion),
+    tool: "grasshopper-risk", kind: "backup", version: 1, state: privacy.state });
   const activeDetail = detailFor ? checks.find((item) => item.id === detailFor) : null;
   const activeGuideItem = guideFor ? checks.find((item) => item.id === guideFor) : null;
   const activeCaseListItem = caseListFor ? checks.find((item) => item.id === caseListFor) : null;
 
-  return { originalSourceVersion, encryptionResult: encryptionConclusion(profile, answers), screen, setScreen, profile, setProfile, answers, setAnswers, evidence, setEvidence, expanded, setExpanded, evidenceFor, setEvidenceFor, detailFor, setDetailFor, guideFor, setGuideFor, filter, setFilter, query, setQuery, selectedCase, setSelectedCase, caseListFor, setCaseListFor, caseTopic, setCaseTopic, caseInstitution, setCaseInstitution, caseDisposition, setCaseDisposition, casePeriod, setCasePeriod, caseYear, setCaseYear, caseQuery, setCaseQuery, showItemIndex, setShowItemIndex, showReferences, setShowReferences, hydrated, setHydrated, readerPreferences, setReaderPreferences, readerReady, setReaderReady, isFullscreen, setIsFullscreen, applicableChecks, completed, progress, targetStatus, counts, evaluation, attentionItems, filteredChecks, activeCheck, filteredCases, casesForItem, openCases, startCheck, updateIdentifier, beginQuestions, setAnswer, goNextItem, addEvidence, resetAll, updateReaderPreference, resetReaderPreferences, toggleFullscreen, goResult, exportData, activeDetail, activeGuideItem, activeCaseListItem };
+  return { originalSourceVersion, encryptionResult: encryptionConclusion(profile, answers), screen, setScreen, profile, setProfile, answers, setAnswers, evidence, setEvidence, expanded, setExpanded, evidenceFor, setEvidenceFor, detailFor, setDetailFor, guideFor, setGuideFor, filter, setFilter, query, setQuery, selectedCase, setSelectedCase, caseListFor, setCaseListFor, caseTopic, setCaseTopic, caseInstitution, setCaseInstitution, caseDisposition, setCaseDisposition, casePeriod, setCasePeriod, caseYear, setCaseYear, caseQuery, setCaseQuery, showItemIndex, setShowItemIndex, showReferences, setShowReferences, privacy, shared, backup, readerPreferences, setReaderPreferences, readerReady, setReaderReady, isFullscreen, setIsFullscreen, applicableChecks, completed, progress, targetStatus, counts, evaluation, attentionItems, filteredChecks, activeCheck, filteredCases, casesForItem, openCases, startCheck, updateIdentifier, beginQuestions, setAnswer, goNextItem, addEvidence, resetAll, updateReaderPreference, resetReaderPreferences, toggleFullscreen, goResult, activeDetail, activeGuideItem, activeCaseListItem };
 }
 export type AssessmentController = ReturnType<typeof useAssessment>;

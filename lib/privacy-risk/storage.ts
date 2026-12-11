@@ -1,3 +1,4 @@
+import { parseRisk } from "./restore";
 import { guideVersion } from '../../app/guide-pages';
 import { defaultReaderPreferences,initialProfile,readerPreferencesKey } from './constants';
 import type { Answer,Evidence,Profile,ReaderPreferences,Screen } from './types';
@@ -11,17 +12,7 @@ export function loadAssessment(store: Store): AssessmentState | null {
   try {
     const raw = store.getItem(assessmentStorageKey);
     if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    const profile = parsed.profile ?? {};
-    return {
-      sourceVersion: parsed.sourceVersion??'2025.11', originalSourceVersion: parsed.originalSourceVersion??parsed.sourceVersion??'2025.11',
-      profile: {...initialProfile,...profile,
-        organization: typeof profile.organization === 'string' ? profile.organization : '',
-        systemName: typeof profile.systemName === 'string' ? profile.systemName : '',
-        fileName: typeof profile.fileName === 'string' ? profile.fileName : ''},
-      answers: parsed.answers ?? {}, evidence: parsed.evidence ?? {},
-      screen: ['intro','profile','check','result','cases'].includes(parsed.screen) ? parsed.screen : 'intro',
-    };
+    return parseRisk(raw);
   } catch { clearAssessment(store); return null; }
 }
 export function saveAssessment(store: Store, state: AssessmentState) {

@@ -20,7 +20,7 @@ export function ChecklistScreen({ setScreen, profile, answers, evidence, setExpa
             <div className="progress-card">
               <div className="progress-copy"><span>전체 진행률</span><b>{completed}<small> / {applicableChecks.length}</small></b></div>
               <div className="progress-track"><span style={{ width: `${progress}%` }} /></div>
-              <div className="progress-helper"><span aria-hidden="true">🦗</span><small><b>{getProgressMessage(progress)}</b><br />{progress}% 완료 · 답변은 자동으로 저장됩니다.</small></div>
+              <div className="progress-helper"><span aria-hidden="true">🦗</span><small><b>{getProgressMessage(progress)}</b><br />{progress}% 완료 · 저장 여부는 저장 설정에서 확인하세요.</small></div>
             </div>
           </div>
 

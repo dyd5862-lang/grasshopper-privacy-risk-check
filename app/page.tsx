@@ -1,5 +1,6 @@
 "use client";
 
+import { PrivacyPanel } from "../components/privacy/PrivacyPanel";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -35,6 +36,7 @@ export default function Home() {
       </section>
       <aside className="home-help" aria-labelledby="help-title"><span className="home-help-icon" aria-hidden="true">🦗</span><div><p className="section-kicker">메뚜기 도움말</p><h2 id="help-title">어떤 점검부터 시작할까요?</h2><p>개인정보 처리에 따른 위험과 필요한 보호조치를 살펴보려면 <b>‘위험도 분석’</b>을, 안전성 확보조치 기준의 조문별 이행 여부를 확인하려면 <b>‘안전성 확보조치 점검’</b>을 선택하세요.</p><p>Java·PHP 보안 업데이트, 연계 API와 DB의 접근통제를 확인하려면 <b>‘AI 해킹 관련 점검 도구’</b>에서 시작하세요.</p></div></aside>
       <section id="usage" className="home-usage" aria-labelledby="usage-title"><h2 id="usage-title">이용 전 확인해 주세요</h2><p><strong>이 도구에는 실제 개인정보를 입력하지 마십시오.</strong></p><p>개인이 제작한 비공식 참고 도구이며, 개인정보보호위원회가 운영하거나 보증하는 서비스가 아닙니다. 점검 결과는 입력한 응답에 따른 참고자료이며, 법적 의무의 이행 여부나 법 위반 여부를 확정하는 판단은 아닙니다.</p></section>
+      <PrivacyPanel/>
     </div>
     <footer className="site-footer no-print"><div><BrandMark/><p><b>메뚜기가 만든 개인정보 보호 자가 점검 도구</b><br/>개인정보 위험도 분석 · 안전성 확보조치 점검 · AI 해킹 예방 점검</p></div></footer>
   </main>;

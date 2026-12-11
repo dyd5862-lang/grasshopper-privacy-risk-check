@@ -8,11 +8,11 @@ import { privacyNoticeUrl } from "../../lib/privacy-risk/legal-links";
 import { BrandMark,MiniIcon } from "./Icons";
 import type { AssessmentController } from "./useAssessment";
 
-export function ResultScreen({ originalSourceVersion, encryptionResult, setScreen, profile, answers, evidence, setExpanded, setSelectedCase, applicableChecks, completed, counts, evaluation, attentionItems, casesForItem, openCases, exportData }: Pick<AssessmentController, "originalSourceVersion" | "encryptionResult" | "setScreen" | "profile" | "answers" | "evidence" | "setExpanded" | "setSelectedCase" | "applicableChecks" | "completed" | "counts" | "evaluation" | "attentionItems" | "casesForItem" | "openCases" | "exportData">) {
+export function ResultScreen({ originalSourceVersion, encryptionResult, setScreen, profile, answers, evidence, setExpanded, setSelectedCase, applicableChecks, completed, counts, evaluation, attentionItems, casesForItem, openCases }: Pick<AssessmentController, "originalSourceVersion" | "encryptionResult" | "setScreen" | "profile" | "answers" | "evidence" | "setExpanded" | "setSelectedCase" | "applicableChecks" | "completed" | "counts" | "evaluation" | "attentionItems" | "casesForItem" | "openCases">) {
   return (<section className="workspace result-workspace">
           <div className="result-heading no-print">
             <div><button className="back-link" onClick={() => setScreen("check")}>← 점검항목 돌아가기</button><span className="step-label">3 / 3 · 결과 및 개선계획</span><h1>메뚜기 개인정보 위험도 분석 결과</h1><p>{profile.organization || "기관명 미입력"} · {profile.systemName || "시스템명 미입력"} · {new Date().toLocaleDateString("ko-KR")}</p></div>
-            <div className="result-actions"><button className="secondary-button" onClick={exportData}>결과 데이터 저장</button><button className="primary-button" onClick={() => window.print()}><MiniIcon name="file" /> 결과보고서 인쇄</button></div>
+
           </div>
 
           <div className={`overall-card ${evaluation.level}`}>
