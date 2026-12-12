@@ -39,9 +39,9 @@ export default function Home() {
       <details className="home-usage"><summary style={{cursor:"pointer"}}>12월 12일 추가 자료 · 개인정보위 원문</summary>
         <p><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&amp;mCode=C020010000&amp;nttId=12700" target="_blank" rel="noopener noreferrer">아이스크림미디어 보도자료</a> · 12월 10일</p>
         <p>11월 25일 의결서 · 각 안건에서 기관별 첨부파일을 선택하세요.</p>
-        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0959" target="_blank" rel="noopener noreferrer">국립공주대학교·동작구청·강남구청·구리시청·서울수서경찰서</a></p>
-        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0939" target="_blank" rel="noopener noreferrer">한양대구리병원·이대서울병원·베스트엘씨·삼성전자·엘지전자</a></p>
-        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0961" target="_blank" rel="noopener noreferrer">아시아나항공</a></p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?fromDt=&amp;idxId=2026-0959&amp;insttDivCdNm=&amp;insttNms=&amp;isPre=&amp;mCode=E030010000&amp;mrtlCd=&amp;op=view&amp;page=&amp;processCdNm=&amp;schStr=&amp;toDt=" target="_blank" rel="noopener noreferrer">국립공주대학교·동작구청·강남구청·구리시청·서울수서경찰서</a></p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?fromDt=&amp;idxId=2026-0939&amp;insttDivCdNm=&amp;insttNms=&amp;isPre=&amp;mCode=E030010000&amp;mrtlCd=&amp;op=view&amp;page=&amp;processCdNm=&amp;schStr=&amp;toDt=" target="_blank" rel="noopener noreferrer">한양대구리병원·이대서울병원·베스트엘씨·삼성전자·엘지전자</a></p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?fromDt=&amp;idxId=2026-0961&amp;insttDivCdNm=&amp;insttNms=&amp;isPre=&amp;mCode=E030010000&amp;mrtlCd=&amp;op=view&amp;page=&amp;processCdNm=&amp;schStr=&amp;toDt=" target="_blank" rel="noopener noreferrer">아시아나항공</a></p>
         <p>베스트엘씨는 첨부 목록만 확인되어 문항별 판단 근거에서 제외했습니다.</p>
       </details>
       <PrivacyPanel/>

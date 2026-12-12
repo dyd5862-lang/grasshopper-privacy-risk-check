@@ -74,7 +74,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제29조"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0959",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0959&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -107,7 +107,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제1항·제3항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0959",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0959&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -140,7 +140,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제1항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0959",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0959&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -173,7 +173,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제3항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0959",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0959&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -206,7 +206,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제1항·제3항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0959",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0959&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -238,7 +238,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제1항·제3항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0939",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0939&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -270,7 +270,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제34조제3항"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0939",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0939&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -302,7 +302,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제3조"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0939",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0939&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -334,7 +334,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제3조"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0939",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0939&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   },
@@ -366,7 +366,7 @@ export const december2026Cases: CaseRecord[] = [
     "laws": [
       "개인정보 보호법 제29조"
     ],
-    "source": "https://pipc.go.kr/np/default/agenda.do?op=view&mCode=E030010000&idxId=2026-0961",
+    "source": "https://pipc.go.kr/np/default/agenda.do?fromDt=&idxId=2026-0961&insttDivCdNm=&insttNms=&isPre=&mCode=E030010000&mrtlCd=&op=view&page=&processCdNm=&schStr=&toDt=",
     "sourceType": "개인정보위 공개용 의결서",
     "historicalNote": "현재 문항은 예방을 위한 참고 기준입니다. 사건 당시 위반이 인정된 범위는 원문을 확인하세요."
   }
