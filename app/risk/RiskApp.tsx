@@ -1,5 +1,8 @@
 "use client";
 
+import { ResultFiles } from "../../components/privacy/ResultFiles";
+import { PrivacyPanel } from "../../components/privacy/PrivacyPanel";
+import { parseRisk } from "../../lib/privacy-risk/restore";
 import { ToolSwitcher } from "../../components/safeguards/ToolSwitcher";
 import { CaseModal } from "../../components/privacy-risk/CaseModal";
 import { CasesScreen } from "../../components/privacy-risk/CasesScreen";
@@ -18,7 +21,7 @@ import { serviceName } from "../../lib/privacy-risk/constants";
 
 export default function Home() {
   const controller = useAssessment();
-  const { screen, setScreen, setExpanded, evidenceFor, setEvidenceFor, setDetailFor, setGuideFor, selectedCase, setSelectedCase, setCaseListFor, readerPreferences, isFullscreen, completed, casesForItem, openCases, addEvidence, resetAll, updateReaderPreference, resetReaderPreferences, toggleFullscreen, activeDetail, activeGuideItem, activeCaseListItem } = controller;
+  const { screen, setScreen, setExpanded, evidenceFor, setEvidenceFor, setDetailFor, setGuideFor, selectedCase, setSelectedCase, setCaseListFor, readerPreferences, isFullscreen, casesForItem, openCases, addEvidence, resetAll, updateReaderPreference, resetReaderPreferences, toggleFullscreen, activeDetail, activeGuideItem, activeCaseListItem } = controller;
   return (
     <main className="reader-shell">
       <ToolSwitcher active="risk" />
@@ -51,11 +54,11 @@ export default function Home() {
           <button className={screen === "cases" ? "active" : ""} onClick={() => openCases()}>조사·처분 사례</button>
         </nav>
         <div className="header-actions">
-          {completed > 0 && <span className="saved-pill"><span /> 자동 저장됨</span>}
           <button className="icon-button" onClick={resetAll} aria-label="점검 초기화" title="점검 초기화">↺</button>
         </div>
       </header>
 
+      <PrivacyPanel controls={controller.privacy}/>
       {screen === "intro" && <IntroScreen {...controller} />}
 
       {screen === "profile" && <ProfileScreen {...controller} />}
@@ -82,6 +85,7 @@ export default function Home() {
 
       {selectedCase && <CaseModal record={selectedCase} onClose={() => setSelectedCase(null)} onOpenItem={(itemId) => { setSelectedCase(null); setScreen("check"); setExpanded(itemId); }} />}
 
+      {controller.privacy.view.ready && <ResultFiles detailedPrint={screen === "result"} shared={controller.shared} backup={controller.backup} restore={text => { const next = parseRisk(text); return () => controller.privacy.update(next); }}/> }
       <footer className="site-footer no-print"><div><BrandMark /><p><b>{serviceName}</b><br />개인정보 보호조치 자가점검 및 위험도 분석 지원 서비스</p></div><p>「개인정보의 안전성 확보조치 기준 안내서」 2026.11 기반<br />본 서비스 결과는 공식적인 법률 자문이나 행정처분 판단이 아닙니다.</p></footer>
     </main>
   );

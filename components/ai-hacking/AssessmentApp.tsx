@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { ResultFiles } from "../privacy/ResultFiles";
+import { PrivacyPanel } from "../privacy/PrivacyPanel";
 import { ReaderToolbar } from "../ReaderToolbar";
 import { ToolSwitcher } from "../safeguards/ToolSwitcher";
-import { areaKeys, steps } from "../../lib/ai-hacking/model";
-import type { Answer, Area, Assessment, Row, Step } from "../../lib/ai-hacking/model";
+import { areaKeys, steps, labels } from "../../lib/ai-hacking/model";
+import type { Answer, Area, Row, Step } from "../../lib/ai-hacking/model";
 import { evaluate, formatRate, improvements, summarize } from "../../lib/ai-hacking/assessment";
 import { questions } from "../../lib/ai-hacking/questions";
 import { sources } from "../../lib/ai-hacking/sources";
@@ -23,8 +24,8 @@ const focusHeading = (id: string) => requestAnimationFrame(() => {
 });
 
 export default function AssessmentApp() {
-  const { state, ready, message, save, clear, setMessage } = useLocalAssessment();
-  const fileInput = useRef<HTMLInputElement>(null);
+  const privacy = useLocalAssessment();
+  const { state, update: save, view: { ready } } = privacy;
   const rows = evaluate(questions, state), counts = summarize(rows);
   function go(step: Step) {
     save({ ...state, step });
@@ -41,8 +42,8 @@ export default function AssessmentApp() {
     save({ ...state, step: "check", area: row.question.area });
     focusHeading("item-" + row.question.id);
   }
-  function download() {
-    const report = {
+  function backup() {
+    return {
       ...state, summary: counts,
       byArea: Object.fromEntries(areaKeys.map(key => [key, summarize(rows.filter(row => row.question.area === key))])),
       items: rows.map(({ question, status, reason, automatic }) => ({ id: question.id, title: question.title, status, reason, automatic })),
@@ -50,26 +51,10 @@ export default function AssessmentApp() {
         id: question.id, priority: question.priority, status, verification: question.method, action: question.action,
       })),
     };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = "메뚜기-AI해킹예방점검-" + (state.profile.date || "점검일미입력") + ".json";
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  async function restore(file?: File) {
-    if (!file) return;
-    try {
-      if (file.size > 1024 * 1024) throw new Error("1MB 이하의 점검 결과 JSON 파일을 선택하세요.");
-      const next: Assessment = parseAssessment(await file.text());
-      if (!window.confirm("현재 AI 해킹 관련 점검을 선택한 파일의 응답으로 교체할까요?")) return;
-      save(next, true);
-      focusHeading(next.step === "result" ? "ai-result-heading" : "ai-stage-heading");
-    } catch (error) {
-      setMessage(error instanceof SyntaxError ? "JSON 형식이 올바르지 않습니다. 현재 응답을 유지합니다." :
-        error instanceof Error ? error.message : "파일을 읽지 못했습니다. 현재 응답을 유지합니다.");
-    }
-  }
-
+  const shared = { title: "AI 해킹 예방 점검 결과",
+    summary: [`진행률 ${formatRate(counts.progress)} · 이행률 ${formatRate(counts.compliance)} · 응답 ${counts.answered} / 적용 ${counts.applicable}`],
+    results: rows.map(({question, status}) => ({id: question.id, question: question.title, answer: labels[status]})) };
   const intro = state.step === "intro";
   return <main className={"reader-shell " + styles.shell}>
     <ToolSwitcher active="ai-hacking"/><ReaderToolbar/>
@@ -84,7 +69,7 @@ export default function AssessmentApp() {
         {(Object.keys(steps) as Step[]).map((step, i) => <button key={step} disabled={!ready} aria-current={state.step === step ? "step" : undefined} onClick={() => go(step)}>
           <span aria-hidden="true">{i+1}</span>{steps[step]}</button>)}
       </nav>
-      <div className={styles.saveStatus + " no-print"} role="status" aria-live="polite">{message}</div>
+      <PrivacyPanel controls={privacy}/>
       {state.step !== "result" && <div className="no-print">
         <h2 id="ai-stage-heading" className={styles.stageTitle} tabIndex={-1}>{steps[state.step]}</h2>
         {intro && <section className={styles.panel}><p className={styles.lead}>AI를 악용한 해킹 및 Java·PHP 등 시스템 보안 취약점으로 인한 개인정보 유출 위험을 사전에 확인하고, 정보자산·API·DB 접근통제 등의 보호조치 이행 상태를 점검합니다.</p>
@@ -93,7 +78,7 @@ export default function AssessmentApp() {
             <li>기관 전체 또는 특정 서비스 등 점검 범위를 정하고 사용하는 기술을 선택합니다.</li>
             <li>7개 영역 34문항을 검토합니다. 증적은 기관 내부에서 확인하고 판단이 어려우면 ‘확인 필요’를 선택합니다.</li>
             <li>결과에서 시급한 개선조치와 확인할 항목을 검토하고, 파일로 보관하거나 인쇄합니다.</li></ol>
-          <p className={styles.note}>응답은 현재 브라우저에 저장됩니다. 실제 개인정보·비밀번호·인증키·내부 주소·접속기록 원문을 입력하지 마세요.</p>
+          <p className={styles.note}>응답은 현재 브라우저에서 처리합니다. 실제 개인정보·비밀번호·인증키·내부 주소·접속기록 원문을 입력하지 마세요.</p>
           <details className={styles.details}><summary>공식자료와 점검 기준</summary><div className={styles.helpBody}>
             <ul className={styles.sources}>{Object.entries(sources).map(([id,s]) => <li key={id}><a href={s.url} target="_blank" rel="noreferrer">{id} · {s.title}</a> · {s.date}</li>)}</ul>
             <p>AI 악용은 점검의 배경입니다. Java·PHP는 각각의 제품 공지에 따라 확인합니다. 문항 도움말에서 보도자료의 해당 대목과 실무 보완 내용을 확인할 수 있습니다.</p>
@@ -112,11 +97,8 @@ export default function AssessmentApp() {
       </div>}
       {ready && <div className={state.step === "result" ? "" : styles.printOnly}><Results profile={state.profile} rows={rows} onEdit={edit}/></div>}
       {ready && <div className={styles.fileActions + " no-print"} aria-label="점검 결과 관리">
-        <button className={styles.secondary} onClick={download}>결과 파일 저장</button>
-        <button className={styles.secondary} onClick={() => fileInput.current?.click()}>저장 파일 복원</button>
-        <input hidden type="file" accept=".json,application/json" ref={fileInput} aria-label="복원할 점검 파일" onChange={e => { const file = e.target.files?.[0]; e.target.value = ""; void restore(file); }}/>
-        <button className={styles.secondary} onClick={() => window.print()}>인쇄 / PDF 저장</button>
-        <button className={styles.textButton} onClick={() => { if (clear()) focusHeading("ai-stage-heading"); }}>점검 초기화</button>
+        <ResultFiles shared={shared} backup={backup} maxBytes={1024*1024} restore={raw => {const next = parseAssessment(raw); return () => save(next);}}/>
+        <button className={styles.textButton} onClick={() => { if (window.confirm("현재 AI 점검의 입력과 브라우저 저장본을 초기화할까요?")) { void privacy.remove(true); focusHeading("ai-stage-heading"); } }}>점검 초기화</button>
       </div>}
       <footer className={styles.footer + " no-print"}>메뚜기 프로젝트 · 기업·기관용 개인정보 유출 예방 자가 점검</footer>
     </div>

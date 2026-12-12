@@ -19,11 +19,11 @@ export function ProfileScreen({ setScreen, profile, setProfile, targetStatus, up
                 <div className="form-section-title"><span>01</span><div><h2>기본정보</h2><p>점검 결과보고서의 기본정보로 사용됩니다.</p></div></div>
                 <div className="form-grid">
                   <label>점검 기준일<input type="date" value={profile.assessmentDate??''} onChange={e=>setProfile({...profile,assessmentDate:e.target.value})}/></label>
-                  <label>기관명 또는 사업자명<input value={profile.organization} onChange={(e) => setProfile({ ...profile, organization: e.target.value })} placeholder="예: ○○기관" /></label>
+                  <label>기관명 또는 사업자명<input maxLength={200} value={profile.organization} onChange={(e) => setProfile({ ...profile, organization: e.target.value })} placeholder="예: ○○기관" /></label>
                   <label>기관 유형<select value={profile.organizationType} onChange={(e) => setProfile({ ...profile, organizationType: e.target.value })}>{["공공기관", "대기업", "중견기업", "중소기업", "소상공인", "개인", "단체", "기타"].map((item) => <option key={item}>{item}</option>)}</select></label>
-                  <label>개인정보처리시스템명<input value={profile.systemName} onChange={(e) => setProfile({ ...profile, systemName: e.target.value })} placeholder="예: 민원관리시스템" /></label>
-                  <label>개인정보파일명<input value={profile.fileName} onChange={(e) => setProfile({ ...profile, fileName: e.target.value })} placeholder="예: 민원처리기록" /></label>
-                  <label className="full-field">처리 목적<textarea value={profile.purpose} onChange={(e) => setProfile({ ...profile, purpose: e.target.value })} placeholder="개인정보를 처리하는 주요 목적을 입력하세요." /></label>
+                  <label>개인정보처리시스템명<input maxLength={200} value={profile.systemName} onChange={(e) => setProfile({ ...profile, systemName: e.target.value })} placeholder="예: 민원관리시스템" /></label>
+                  <label>개인정보파일명<input maxLength={200} value={profile.fileName} onChange={(e) => setProfile({ ...profile, fileName: e.target.value })} placeholder="예: 민원처리기록" /></label>
+                  <label className="full-field">처리 목적<textarea maxLength={4000} value={profile.purpose} onChange={(e) => setProfile({ ...profile, purpose: e.target.value })} placeholder="개인정보를 처리하는 주요 목적을 입력하세요." /></label>
                   <label>정보주체 수<input type="number" min="0" value={profile.dataSubjects} onChange={(e) => setProfile({ ...profile, dataSubjects: e.target.value })} placeholder="명" /></label>
                   <label>개인정보취급자 수<input type="number" min="0" value={profile.handlers} onChange={(e) => setProfile({ ...profile, handlers: e.target.value })} placeholder="명" /></label>
                 </div>
@@ -76,7 +76,7 @@ export function ProfileScreen({ setScreen, profile, setProfile, targetStatus, up
               <p>{targetStatus.body}</p>
               <div className="target-note"><b>꼭 확인하세요</b><p>위험도 분석은 개인정보파일 단위로 실시합니다. ‘예’ 답변에는 해당 조치를 입증하는 증적자료가 필요합니다.</p></div>
               <button className="primary-button full" onClick={beginQuestions}>26개 보호조치 점검 <MiniIcon name="arrow" /></button>
-              <small className="privacy-note">입력 내용은 현재 브라우저 기기에만 저장됩니다.</small>
+              <small className="privacy-note">입력은 이 화면에서 처리합니다. 지속 저장은 선택 사항입니다.</small>
             </aside>
           </div>
         </section>);

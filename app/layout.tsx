@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ExpiryCheck } from "../components/privacy/PrivacyPanel";
 
 export const metadata: Metadata = {
   title: "메뚜기가 만든 개인정보 보호 자가 점검 도구",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ko"><body>{children}</body></html>;
+  return <html lang="ko"><body><ExpiryCheck/>{children}</body></html>;
 }
