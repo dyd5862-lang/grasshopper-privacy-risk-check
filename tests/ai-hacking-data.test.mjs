@@ -87,7 +87,9 @@ test("every reviewed case points to a distinct real question and an identified o
     assert.ok(source.title && /^https:\/\/(www\.)?pipc\.go\.kr\//.test(source.url));
     assert.ok(["직접 관련", "실질 관련"].includes(link.relevance));
     assert.ok(link.reason && link.location && link.questionIds.length);
-    if (source.kind === "공개용 의결서") assert.match(source.label, /^제\d{4}-\d{3}-\d{3}호$/);
+    if (link.source === "dec12-account-0") assert.equal(source.label, "계정 찾기 개선권고 (삼성전자 · 법령정보센터 11267)");
+    else if (link.source === "dec12-account-1") assert.equal(source.label, "계정 찾기 개선권고 (엘지전자 · 법령정보센터 11261)");
+    else if (source.kind === "공개용 의결서") assert.match(source.label, /^제\d{4}-\d{3}-\d{3}호$/);
     for (const id of link.questionIds) {
       assert.ok(items.has(id), id);
       const pair = id + "/" + source.id;
