@@ -31,11 +31,19 @@ export default function Home() {
         </div>
         <div className="home-source-status" aria-label="점검 도구 업데이트">
           <p>적용 안내서: 개인정보의 안전성 확보조치 기준 안내서(2026.11.)<br/>적용 고시: 개인정보보호위원회 고시 제2026-9호</p>
-            <p>점검 도구 업데이트 : <time dateTime="2026-12-06">2026. 12. 6.</time></p>
+            <p>점검 도구 업데이트 : <time dateTime="2026-12-12">2026. 12. 12.</time></p>
         </div>
       </section>
       <aside className="home-help" aria-labelledby="help-title"><span className="home-help-icon" aria-hidden="true">🦗</span><div><p className="section-kicker">메뚜기 도움말</p><h2 id="help-title">어떤 점검부터 시작할까요?</h2><p>개인정보 처리에 따른 위험과 필요한 보호조치를 살펴보려면 <b>‘위험도 분석’</b>을, 안전성 확보조치 기준의 조문별 이행 여부를 확인하려면 <b>‘안전성 확보조치 점검’</b>을 선택하세요.</p><p>Java·PHP 보안 업데이트, 연계 API와 DB의 접근통제를 확인하려면 <b>‘AI 해킹 관련 점검 도구’</b>에서 시작하세요.</p></div></aside>
       <section id="usage" className="home-usage" aria-labelledby="usage-title"><h2 id="usage-title">이용 전 확인해 주세요</h2><p><strong>이 도구에는 실제 개인정보를 입력하지 마십시오.</strong></p><p>개인이 제작한 비공식 참고 도구이며, 개인정보보호위원회가 운영하거나 보증하는 서비스가 아닙니다. 점검 결과는 입력한 응답에 따른 참고자료이며, 법적 의무의 이행 여부나 법 위반 여부를 확정하는 판단은 아닙니다.</p></section>
+      <details className="home-usage"><summary style={{cursor:"pointer"}}>12월 12일 추가 자료 · 개인정보위 원문</summary>
+        <p><a href="https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&amp;mCode=C020010000&amp;nttId=12700" target="_blank" rel="noopener noreferrer">아이스크림미디어 보도자료</a> · 12월 10일</p>
+        <p>11월 25일 의결서 · 각 안건에서 기관별 첨부파일을 선택하세요.</p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0959" target="_blank" rel="noopener noreferrer">국립공주대학교·동작구청·강남구청·구리시청·서울수서경찰서</a></p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0939" target="_blank" rel="noopener noreferrer">한양대구리병원·이대서울병원·베스트엘씨·삼성전자·엘지전자</a></p>
+        <p><a href="https://pipc.go.kr/np/default/agenda.do?op=view&amp;mCode=E030010000&amp;idxId=2026-0961" target="_blank" rel="noopener noreferrer">아시아나항공</a></p>
+        <p>베스트엘씨는 첨부 목록만 확인되어 문항별 판단 근거에서 제외했습니다.</p>
+      </details>
       <PrivacyPanel/>
     </div>
     <footer className="site-footer no-print"><div><BrandMark/><p><b>메뚜기가 만든 개인정보 보호 자가 점검 도구</b><br/>개인정보 위험도 분석 · 안전성 확보조치 점검 · AI 해킹 예방 점검</p></div></footer>
