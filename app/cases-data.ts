@@ -1,3 +1,4 @@
+import { december2026Cases } from "./december-2026-cases";
 import { november2026Cases } from "./november-2026-cases";
 import { historicalCaseRecords } from "./historical-cases-data";
 import { verifiedCases20261101 } from "./verified-cases-2026-11-01";
@@ -1051,7 +1052,7 @@ const additionalCaseRecords: CaseRecord[] = [
   },
 ];
 
-export const caseRecords: CaseRecord[] = [...november2026Cases, ...decisionCases20261101, ...verifiedCases20261101, ...additionalCaseRecords, ...backfillCaseRecords, ...originalCaseRecords, ...historicalCaseRecords].sort((a, b) =>
+export const caseRecords: CaseRecord[] = [...december2026Cases, ...november2026Cases, ...decisionCases20261101, ...verifiedCases20261101, ...additionalCaseRecords, ...backfillCaseRecords, ...originalCaseRecords, ...historicalCaseRecords].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
