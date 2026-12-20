@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("../scripts/static-csp.mjs", import.meta.url));
 const base = "default-src 'self'; script-src 'self'; frame-ancestors 'none'";
-const pages = ["index", "risk", "safeguards", "ai-hacking"];
+const pages = ["index", "risk", "safeguards", "ai-hacking", "emergency"];
 
 test("Vercel's edge policy hashes the delivered HTML and rejects a missing assessment", async t => {
   const cwd = await mkdtemp(path.join(tmpdir(), "assessment-csp-"));
@@ -25,7 +25,7 @@ test("Vercel's edge policy hashes the delivered HTML and rejects a missing asses
   await put(edge, JSON.stringify({ version: 3, routes: [{ src: "/(.*)", headers: { "Content-Security-Policy": base, "X-Frame-Options": "DENY" }, continue: true }, { handle: "filesystem" }] }));
   // Both adapter layouts occur: served prerender fallbacks and static HTML.
   const files = [".next/output/functions/index.prerender-fallback.html", ".next/output/static/risk.html",
-    ".next/output/functions/safeguards.prerender-fallback.html", ".next/output/functions/ai-hacking.prerender-fallback.html"];
+    ".next/output/functions/safeguards.prerender-fallback.html", ".next/output/functions/ai-hacking.prerender-fallback.html", ".next/output/functions/emergency.prerender-fallback.html"];
   for (const [index, file] of files.entries()) {
     await put(file, '<script src="/bundle.js"></script><script>' + JSON.stringify(pages[index]) + "</script>");
   }
