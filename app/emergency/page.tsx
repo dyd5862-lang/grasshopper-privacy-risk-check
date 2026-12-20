@@ -1,4 +1,6 @@
 'use client';
+import {ResultFiles} from '../../components/privacy/ResultFiles';
+import {readJson} from '../../lib/privacy/validation';
 import {PrivacyPanel} from '../../components/privacy/PrivacyPanel';
 import {usePrivateAssessment} from '../../components/privacy/usePrivateAssessment';
 import Image from 'next/image';
@@ -57,10 +59,23 @@ export default function Emergency(){
    {options?<select {...props}>{options.map(o=><option key={o}>{o}</option>)}</select>:i>=5&&[1,2].includes(i%5)?<textarea maxLength={500} {...props}/>:<input type={date?'date':'text'} maxLength={500} {...props}/>}
   </label>;
  }
- function save(){
-  const url=URL.createObjectURL(new Blob([JSON.stringify({emergencyV1:values})],{type:'application/json'}));
-  const a=document.createElement('a');a.href=url;a.download='public-emergency.json';a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const shared={
+  title:'공공부문 긴급점검 도구',
+  summary:[summary],
+  results:rows.map(r=>({
+   id:String(r.id),question:r.title.replace(/^\d+\.\s*/, ''),
+   answer:!r.done&&r.status==='해당 없음'?'제외 사유 누락':r.status
+  }))
+ };
+ function restore(raw:string){
+  const file=readJson(raw,350000);
+  if(file.kind!==undefined&&(file.kind!=='backup'||file.version!==1)) throw Error();
+  const next=parse(JSON.stringify({step:file.step??0,group:file.group??guide.names[0],values:file.emergencyV1}));
+  return ()=>{
+   const applied=update(next);
+   if(applied)window.scrollTo(0,0);
+   return applied;
+  };
  }
  const index=guide.names.indexOf(group);
  return <main className={s.shell}>
@@ -74,18 +89,6 @@ export default function Emergency(){
  <p className={s.note}><b>이 도구에는 실제 개인정보를 입력하지 마십시오.</b> 접속 주소, 계정, 키·토큰 값, 원본 증적은 기록하지 마세요. 응답은 서버로 전송되지 않으며 브라우저 저장을 선택하지 않으면 새로고침할 때 사라집니다. 저장 파일은 암호화되지 않으므로 내부에서 안전하게 관리하세요.</p>
  <PrivacyPanel controls={privacy}/>
  {!privacy.view.ready?<p>기기에 저장한 점검을 확인하고 있습니다…</p>:<>
- <div className={s.actions}>
- <button className={s.secondary} onClick={save}>점검 파일 저장</button>
- <label className={s.secondary}>불러오기 <input type="file" accept=".json" onChange={async e=>{
- const file=e.target.files?.[0];e.target.value='';if(!file)return;
- try{
- if(file.size>350000)throw Error();
- const data=validate(JSON.parse(await file.text()).emergencyV1);
- if(confirm('현재 입력 내용을 저장 파일로 교체할까요?')){update({...initial(),values:data});window.scrollTo(0,0)}
- }catch{alert('긴급점검 저장 파일을 확인해 주세요.')}
- }}/></label>
- <button className={s.secondary} onClick={()=>{if(confirm('현재 입력과 이 도구의 브라우저 저장본을 모두 지울까요?')){void privacy.remove(true);window.scrollTo(0,0)}}}>초기화</button>
- </div>
  <nav className={s.steps} aria-label="긴급점검 단계">{['01 대상 확인','02 분야별 점검','03 결과보고서'].map((label,n)=><button key={label} aria-current={step===n?'step':undefined} onClick={()=>move(n)}>{label}</button>)}</nav>
  {step===0&&<section className={s.panel}><h2>기본정보 및 적용대상 확인</h2>
  <p>모든 시스템의 현황을 파악한 뒤 인터넷에서 접근 가능한 서비스부터 시스템별로 점검하세요. 다른 시스템은 결과를 저장하고 초기화한 뒤 시작하세요.</p>
@@ -116,7 +119,6 @@ export default function Emergency(){
  {labels.map((l,i)=><p key={l}>{l} · {values[i]||'미기재'}</p>)}
  <p className={s.note}>{summary}</p>
  <p>점검 및 조치 결과를 긴급 대응 체계 팀장에게 보고하고 남은 취약점에 대한 보완계획을 마련하세요.</p>
- <div className={s.noPrint}><button className={s.button} onClick={()=>window.print()}>인쇄 / PDF 저장</button></div>
  <h3>우선 확인할 항목</h3>
  {tasks.length===0?'없음':tasks.map(r=><p key={r.id}>{r.title} · {r.done?r.status:r.status==='해당 없음'?'제외 사유 누락':r.status}</p>)}
  <h3>전체 점검 내역</h3>
@@ -126,6 +128,16 @@ export default function Emergency(){
  <div className={s.noPrint}><button className={s.secondary} onClick={()=>move(r.pending||r.excluded?0:1,r.group)}>다시 확인</button></div>
  </article>)}
  </section>
- <footer className={s.footer}>개인이 제작한 비공식 참고 도구입니다. 점검 결과는 법 위반 여부를 확정하지 않습니다.</footer>
+ {privacy.view.ready&&<div className={`${s.actions} ${s.noPrint}`}>
+  <ResultFiles shared={shared} maxBytes={350000} restore={restore}
+   backup={()=>({kind:'backup',version:1,emergencyV1:values,step,group})}/>
+  <button className={s.secondary} onClick={()=>{
+   if(confirm('현재 입력과 이 도구의 브라우저 저장본을 모두 지울까요?')){
+    void privacy.remove(true);window.scrollTo(0,0);
+   }
+  }}>점검 초기화</button>
+  {step!==2&&<button className={s.button} onClick={()=>move(2)}>현재 결과 확인</button>}
+ </div>}
+ <footer className={`${s.footer} ${s.noPrint}`}>개인이 제작한 비공식 참고 도구입니다. 점검 결과는 법 위반 여부를 확정하지 않습니다.</footer>
  </div></main>
 }
