@@ -1,5 +1,6 @@
 'use client';
-import {useState} from 'react';
+import {PrivacyPanel} from '../../components/privacy/PrivacyPanel';
+import {usePrivateAssessment} from '../../components/privacy/usePrivateAssessment';
 import Image from 'next/image';
 import Link from 'next/link';
 import {ToolSwitcher} from '../../components/safeguards/ToolSwitcher';
@@ -18,17 +19,25 @@ function validate(input:unknown):string[]{
  if(!scope.includes(input[3])||!scope.includes(input[4])||guide.items.some(({id})=>!choices.includes(input[offset(id)]))) throw Error();
  return input;
 }
+const initial=()=>({values:blank(),step:0,group:guide.names[0]});
+function parse(text:string){
+ const {values,step,group}=JSON.parse(text);
+ if(![0,1,2].includes(step)||!guide.names.includes(group)) throw Error();
+ return {values:validate(values),step:Number(step),group:String(group)};
+}
 export default function Emergency(){
- const [values,set]=useState(blank);
- const [step,go]=useState(0);
- const [group,select]=useState(guide.names[0]);
- const move=(n:number,name=group)=>{go(n);select(name);window.scrollTo(0,0)};
+ const privacy=usePrivateAssessment('emergency',initial,parse);
+ const {state:{values,step,group},update}=privacy;
+ const move=(step:number,name=group)=>{
+  update(old=>({...old,step,group:name}));
+  window.scrollTo(0,0);
+ };
  function change(i:number,value:string){
-  set(old=>{
-   const next=old.slice();
+  update(old=>{
+   const next=old.values.slice();
    next[i]=value;
    if(i===3||i===4)next[offset(i+16)]=choices[0];
-   return next;
+   return {...old,values:next};
   });
  }
  const rows=guide.items.map(q=>{
@@ -62,18 +71,20 @@ export default function Emergency(){
  <p>「공공부문 우선조치 필요사항 세부 점검 안내」 기반 · 5개 분야 20개 항목</p></div>
  <Image className={s.mascot} src="/images/grasshopper-hero.webp" alt="" width={110} height={110}/></div>
  <div className={s.noPrint}>
- <p className={s.note}><b>이 도구에는 실제 개인정보를 입력하지 마십시오.</b> 접속 주소, 계정, 키·토큰 값, 원본 증적은 기록하지 마세요. 응답은 서버로 전송되지 않으며 새로고침하면 사라집니다. 저장 파일은 암호화되지 않으므로 내부에서 안전하게 관리하세요.</p>
+ <p className={s.note}><b>이 도구에는 실제 개인정보를 입력하지 마십시오.</b> 접속 주소, 계정, 키·토큰 값, 원본 증적은 기록하지 마세요. 응답은 서버로 전송되지 않으며 브라우저 저장을 선택하지 않으면 새로고침할 때 사라집니다. 저장 파일은 암호화되지 않으므로 내부에서 안전하게 관리하세요.</p>
+ <PrivacyPanel controls={privacy}/>
+ {!privacy.view.ready?<p>기기에 저장한 점검을 확인하고 있습니다…</p>:<>
  <div className={s.actions}>
- <button className={s.secondary} onClick={save}>점검 저장</button>
+ <button className={s.secondary} onClick={save}>점검 파일 저장</button>
  <label className={s.secondary}>불러오기 <input type="file" accept=".json" onChange={async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
  try{
  if(file.size>350000)throw Error();
  const data=validate(JSON.parse(await file.text()).emergencyV1);
- if(confirm('현재 입력 내용을 저장 파일로 교체할까요?')){set(data);move(0,guide.names[0])}
+ if(confirm('현재 입력 내용을 저장 파일로 교체할까요?')){update({...initial(),values:data});window.scrollTo(0,0)}
  }catch{alert('긴급점검 저장 파일을 확인해 주세요.')}
  }}/></label>
- <button className={s.secondary} onClick={()=>{if(confirm('현재 점검 내용을 모두 지울까요?')){set(blank());move(0,guide.names[0])}}}>초기화</button>
+ <button className={s.secondary} onClick={()=>{if(confirm('현재 입력과 이 도구의 브라우저 저장본을 모두 지울까요?')){void privacy.remove(true);window.scrollTo(0,0)}}}>초기화</button>
  </div>
  <nav className={s.steps} aria-label="긴급점검 단계">{['01 대상 확인','02 분야별 점검','03 결과보고서'].map((label,n)=><button key={label} aria-current={step===n?'step':undefined} onClick={()=>move(n)}>{label}</button>)}</nav>
  {step===0&&<section className={s.panel}><h2>기본정보 및 적용대상 확인</h2>
@@ -98,6 +109,7 @@ export default function Emergency(){
  <div className={s.actions}><button className={s.secondary} onClick={()=>index?move(1,guide.names[index-1]):move(0)}>이전</button>
  <button className={s.button} onClick={()=>index===4?move(2):move(1,guide.names[index+1])}>{index===4?'결과보고서 보기':'다음 분야'}</button></div>
  </section></div></>}
+ </>}
  </div>
  <section className={step===2?s.panel:s.printOnly} style={{overflowWrap:'anywhere'}}>
  <h2>긴급점검 결과보고서</h2>
