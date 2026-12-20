@@ -12,7 +12,7 @@ if (process.env.VERCEL === "1" && process.env.NEXT_ADAPTER_PATH && !onVercelAdap
   throw new Error("Missing Vercel adapter routing manifest");
 }
 
-const pages = ["index", "risk", "safeguards", "ai-hacking"];
+const pages = ["index", "risk", "safeguards", "ai-hacking", "emergency"];
 const errorPages = ["404", "500", "_not-found", "_global-error"];
 const hashes = new Set();
 let htmlCount = 0;
