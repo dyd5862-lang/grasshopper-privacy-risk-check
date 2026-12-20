@@ -126,11 +126,12 @@ test("four routes enforce CSP without browser violations and render on mobile",a
 });
 test("home erases only assessment keys, confirms cancellation and preserves reader settings",async({page})=>{
   await page.goto("/");await manage(page);
-  await page.evaluate(keys=>{for(const k of keys){localStorage.setItem(k+"-v1","fixture");sessionStorage.setItem(k+"-v1","fixture");}localStorage.setItem("unrelated-preference","keep");},cases.map(c=>c.key));
+  const allKeys = [...cases.map(c=>c.key), "grasshopper-emergency-check"];
+  await page.evaluate(keys=>{for(const k of keys){localStorage.setItem(k+"-v1","fixture");sessionStorage.setItem(k+"-v1","fixture");}localStorage.setItem("unrelated-preference","keep");},allKeys);
   page.once("dialog",d=>d.dismiss());await button(page,"모든 도구의 저장정보 삭제").click();expect(await key(page,cases[0].key+"-v1")).toBe("fixture");
   page.once("dialog",d=>d.accept());await button(page,"모든 도구의 저장정보 삭제").click();
-  await expect(page.getByText("세 도구의 브라우저 저장본 삭제를 확인했습니다.")).toBeVisible();
-  for (const {key:k} of cases){expect(await key(page,k+"-v1")).toBeNull();expect(Object.keys(JSON.parse((await key(page,k+"-v2"))!)).sort()).toEqual(["revision","version"]);expect(await page.evaluate(k=>sessionStorage.getItem(k),k+"-v1")).toBeNull();}
+  await expect(page.getByText("모든 도구의 브라우저 저장본 삭제를 확인했습니다.")).toBeVisible();
+  for (const k of allKeys){expect(await key(page,k+"-v1")).toBeNull();expect(Object.keys(JSON.parse((await key(page,k+"-v2"))!)).sort()).toEqual(["revision","version"]);expect(await page.evaluate(k=>sessionStorage.getItem(k),k+"-v1")).toBeNull();}
   expect(await key(page,"unrelated-preference")).toBe("keep");
 });
 
