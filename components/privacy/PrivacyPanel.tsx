@@ -40,9 +40,8 @@ function LegacyAtHome() {
     return () => { alive = false; window.removeEventListener(changeEvent, refresh); window.removeEventListener("storage", refresh); };
   }, []);
   useEffect(() => { for (const tool of pending) void acknowledgeLegacyNotice(tool).catch(() => {}); }, [pending]);
-  const names = { risk: "위험도 분석", safeguards: "안전성 확보조치", "ai-hacking": "AI 해킹 예방 점검" };
   if (!pending.length) return null;
-  return <p role="status">이전 저장본이 있습니다. 최초 안내 후 30일 이내에 해당 도구에서 불러오기·기간 저장·삭제를 선택하세요. 이후 접속 시 만료본을 삭제합니다. {pending.map(tool => <a key={tool} href={"/" + tool}>{names[tool]} </a>)}</p>;
+  return <p role="status">이전 저장본이 있습니다. 최초 안내 후 30일 이내에 해당 도구에서 불러오기·기간 저장·삭제를 선택하세요. 이후 접속 시 만료본을 삭제합니다.</p>;
 }
 export function PrivacyPanel({ controls }: { controls?: Controls }) {
   const [days, setDays] = useState<Days>(7);
