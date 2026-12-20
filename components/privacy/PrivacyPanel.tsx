@@ -48,8 +48,8 @@ export function PrivacyPanel({ controls }: { controls?: Controls }) {
   const [message, setMessage] = useState("");
   const [english, setEnglish] = useState(false);
   async function clearAll() {
-    if (!window.confirm("세 도구의 현재·이전 브라우저 저장본을 모두 삭제할까요? 열린 도구에 삭제가 반영됩니다. 화면 설정과 내려받은 파일은 별도로 관리합니다.")) return;
-    try { await eraseAll(); setMessage("세 도구의 브라우저 저장본 삭제를 확인했습니다."); }
+    if (!window.confirm("모든 도구의 현재·이전 브라우저 저장본을 모두 삭제할까요? 열린 도구에 삭제가 반영됩니다. 화면 설정과 내려받은 파일은 별도로 관리합니다.")) return;
+    try { await eraseAll(); setMessage("모든 도구의 브라우저 저장본 삭제를 확인했습니다."); }
     catch { setMessage("일부 저장본 삭제를 확인하지 못했습니다. 브라우저의 사이트 데이터 설정을 확인하세요."); }
   }
   const legacy = controls?.view.legacy, tool = controls?.tool;

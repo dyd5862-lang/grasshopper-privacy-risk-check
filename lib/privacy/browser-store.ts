@@ -1,6 +1,7 @@
 // A single replacement changes the data and its revision atomically. All participating tabs
 // use the same origin-scoped lock for reads that purge expiry, writes and erasure.
 export const legacyKeys = {
+  emergency: "grasshopper-emergency-check-v1",
   risk: "privacy-risk-self-check-v1",
   safeguards: "grasshopper-safeguards-check-v1",
   "ai-hacking": "grasshopper-ai-hacking-check-v1",
